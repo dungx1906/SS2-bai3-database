@@ -1,0 +1,19 @@
+CREATE DATABASE bai3_ss02;
+USE bai3_ss02;
+
+CREATE TABLE customers (
+CustomerID INT PRIMARY KEY,
+FullName VARCHAR(100),
+Email VARCHAR(100), 
+age INT
+
+);
+
+CREATE TABLE orders (
+id_order INT AUTO_INCREMENT PRIMARY KEY,
+date_order DATE DEFAULT (CURRENT_DATE),
+price DECIMAL (30,10),
+CustomerID INT,
+CONSTRAINT FOREIGN KEY (CustomerID) REFERENCES customers(CustomerID) 
+
+);
